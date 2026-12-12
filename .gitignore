@@ -5,3 +5,8 @@ Thumbs.db
 # cookie jars / captures used by tools/mirror.py and tools/record.py
 *.jar
 cookies*.txt
+
+# Vercel build output and local project link
+public/
+.vercel/
+.vercel
