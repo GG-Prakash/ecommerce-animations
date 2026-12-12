@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+# cookie jars / captures used by tools/mirror.py and tools/record.py
+*.jar
+cookies*.txt

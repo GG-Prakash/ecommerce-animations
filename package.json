@@ -1,0 +1,9 @@
+{
+  "name": "ecommerse-animations",
+  "private": true,
+  "description": "Offline UI/UX clone of the Ecommerse Animations Shopify (Horizon 4.2.0) storefront",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs 4173"
+  }
+}

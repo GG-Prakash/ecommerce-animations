@@ -1,0 +1,71 @@
+/* Site customisations, injected by serve.mjs after the theme CSS. The captured pages in _raw/ are left untouched. */
+
+/* 1. Header: no logo */
+.header-logo { display: none !important; }
+
+/* 2a. Scene rail: drop the left-side "Hover a piece · click to look closer" hint (desktop and mobile) */
+.sr-peek-hint { display: none !important; }
+
+/* 2b. CTAs: solid black pill buttons */
+.sr-cta-link,
+.rk-cta,
+.lu-btn--link,
+.so-view,
+.so-m-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 14px 28px !important;
+  border: 1px solid #111 !important;
+  border-radius: 999px !important;
+  background: #111 !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: transform .25s cubic-bezier(.2,.8,.3,1), box-shadow .25s ease, background-color .25s ease !important;
+}
+.sr-cta-link:hover,
+.rk-cta:hover,
+.lu-btn--link:hover,
+.so-view:hover,
+.so-m-link:hover {
+  background: #000 !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / .45) !important;
+}
+.sr-cta-link:active,
+.rk-cta:active,
+.lu-btn--link:active,
+.so-view:active,
+.so-m-link:active { transform: translateY(0) scale(.98) !important; }
+/* the old text-link underline */
+.sr-cta-link::after,
+.rk-cta::after,
+.lu-btn--link::after,
+.so-view::after,
+.so-m-link::after { display: none !important; }
+.sr-cta-link svg, .rk-cta svg, .lu-btn--link svg { stroke: currentColor; color: #fff; }
+
+/* Theme buttons (Add to cart, Buy it now, sticky bar, drawer) share the same pill shape */
+.button,
+.add-to-cart-button,
+.sticky-add-to-cart__button,
+.cart-items__empty-button,
+.sr-qa-btn,
+.rk-qa-btn,
+.szr-btn { border-radius: 999px !important; }
+
+/* 3. Runway: no control bar (arrows, 01–06 timeline, play/pause) and no mobile progress line.
+   Drag, swipe and arrow keys still change looks. */
+runway-section .rw__controls,
+runway-section .rw__walk { display: none !important; }
+
+/* 4. Home: drop the closing image carousel and the "New Season. No Limits." heading under it */
+[id$="__carousel_HmADTU"],
+[id$="__section_ydHMAK"] { display: none !important; }

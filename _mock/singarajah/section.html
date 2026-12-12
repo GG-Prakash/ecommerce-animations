@@ -1,0 +1,359 @@
+<div class="sg-root" id="sg-root" data-sg-root>
+  <!-- Shared SVG defs: patterns, gradients and garment symbols used by every layer -->
+  <svg class="sg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="sg-pat-birds" width="28" height="28" patternUnits="userSpaceOnUse">
+        <path d="M6 16c3-4 8-4 10 0 2-3 5-3 7-1-3 1-5 3-7 5-3-1-7-2-10-4z" fill="none" stroke="#E9D9AE" stroke-width=".9" opacity=".55"/>
+        <circle cx="21" cy="6" r="1.1" fill="#E9D9AE" opacity=".6"/>
+        <circle cx="4" cy="4" r=".8" fill="#E9D9AE" opacity=".45"/>
+      </pattern>
+      <pattern id="sg-pat-jacquard" width="18" height="18" patternUnits="userSpaceOnUse">
+        <path d="M9 2c3 3 3 6 0 9-3-3-3-6 0-9z" fill="none" stroke="#B39B67" stroke-width=".6" opacity=".35"/>
+        <circle cx="0" cy="18" r=".9" fill="#B39B67" opacity=".35"/>
+        <circle cx="18" cy="18" r=".9" fill="#B39B67" opacity=".35"/>
+      </pattern>
+      <pattern id="sg-pat-brocade" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <rect width="14" height="14" fill="none"/>
+        <path d="M0 7h14" stroke="#F3E3B5" stroke-width=".7" opacity=".45"/>
+        <circle cx="7" cy="2" r="1" fill="#F3E3B5" opacity=".5"/>
+      </pattern>
+      <pattern id="sg-pat-wrap" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+        <path d="M0 5h10" stroke="#000" stroke-width="1.2" opacity=".12"/>
+      </pattern>
+      <linearGradient id="sg-shade" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#2a1b0c" stop-opacity=".28"/>
+        <stop offset=".18" stop-color="#2a1b0c" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".08"/>
+        <stop offset=".82" stop-color="#2a1b0c" stop-opacity="0"/>
+        <stop offset="1" stop-color="#2a1b0c" stop-opacity=".3"/>
+      </linearGradient>
+      <linearGradient id="sg-sheen" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="sg-form" x1="0" x2="1">
+        <stop offset="0" stop-color="#D9CFBC"/>
+        <stop offset=".5" stop-color="#EFE8DB"/>
+        <stop offset="1" stop-color="#D3C8B3"/>
+      </linearGradient>
+      <radialGradient id="sg-pearl" cx=".35" cy=".35" r=".7">
+        <stop offset="0" stop-color="#fff"/>
+        <stop offset=".6" stop-color="var(--sg-pearl, #F2EBDD)"/>
+        <stop offset="1" stop-color="#BFAF92"/>
+      </radialGradient>
+
+      <!-- Garment silhouettes (fill = currentColor) shared by the dressing room and the collection cards -->
+      <path id="sg-p-kurta" fill="currentColor" d="M200 150 160 132c-20 4-36 10-46 20-8 14-10 34-8 58l8 120-10 140-8 130c54 10 154 10 208 0l-8-130-10-140 8-120c2-24 0-44-8-58-10-10-26-16-46-20z M124 140c-24 10-36 32-38 70l-6 182 28 4 10-146 8-70zM276 140c24 10 36 32 38 70l6 182-28 4-10-146-8-70z"/>
+      <path id="sg-p-bundi" fill="currentColor" d="M203 150 164 134c-18 4-32 9-40 16-4 16-4 46 0 72l6 78-2 178c22 8 48 8 75 2zM197 150l39-16c18 4 32 9 40 16 4 16 4 46 0 72l-6 78 2 178c-22 8-48 8-75 2z"/>
+      <path id="sg-p-sherwani" fill="currentColor" d="M200 146 162 130c-22 4-38 11-48 22-8 14-10 34-8 58l6 120-14 160-8 110c56 12 164 12 220 0l-8-110-14-160 6-120c2-24 0-44-8-58-10-11-26-18-48-22z M122 140c-24 10-38 34-40 72l-4 176 30 4 8-142 10-74zM278 140c24 10 38 34 40 72l4 176-30 4-8-142-10-74z"/>
+      <path id="sg-p-blazer" fill="currentColor" d="M200 250 160 132c-22 4-38 11-48 22-8 14-10 34-8 58l10 126-4 152c40 14 72 14 90 10zM200 250l40-118c22 4 38 11 48 22 8 14 10 34 8 58l-10 126 4 152c-40 14-72 14-90 10z M122 140c-24 10-38 34-40 72l-4 176 30 4 8-142 10-74zM278 140c24 10 38 34 40 72l4 176-30 4-8-142-10-74z"/>
+    </defs>
+  </svg>
+
+  <!-- 1. Marquee strip -->
+  <div class="sg-marquee" data-sg-marquee>
+    <div class="sg-marquee__track" aria-hidden="true">
+      <span>Bespoke tailoring</span><i>✦</i><span>Turbans &amp; pagris</span><i>✦</i><span>Silken bundis</span><i>✦</i><span>Heritage motifs</span><i>✦</i><span>Evening couture</span><i>✦</i>
+      <span>Bespoke tailoring</span><i>✦</i><span>Turbans &amp; pagris</span><i>✦</i><span>Silken bundis</span><i>✦</i><span>Heritage motifs</span><i>✦</i><span>Evening couture</span><i>✦</i>
+    </div>
+    <p class="sg-visually-hidden">Bespoke tailoring, turbans and pagris, silken bundis, heritage motifs, evening couture.</p>
+    <button type="button" class="sg-marquee__toggle" aria-pressed="false" aria-label="Pause marquee" data-sg-marquee-toggle>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path class="sg-ico-pause" d="M3 2h2v8H3zM7 2h2v8H7z"/><path class="sg-ico-play" d="M3 2l7 4-7 4z"/></svg>
+    </button>
+  </div>
+
+  <!-- 2. Hero with silk curtains -->
+  <section class="sg-hero" aria-labelledby="sg-hero-title" data-sg-hero>
+    <div class="sg-hero__bg" aria-hidden="true"></div>
+    <div class="sg-hero__hatch" aria-hidden="true"></div>
+    <svg class="sg-hero__thread" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="100" d="M-20 470C220 380 360 560 620 470S1010 250 1180 330 1400 220 1470 160"/>
+    </svg>
+    <div class="sg-hero__inner">
+      <p class="sg-eyebrow sg-eyebrow--light" data-sg-hero-part>Singarajah &middot; Atelier study</p>
+      <h1 class="sg-hero__title" id="sg-hero-title" data-sg-split>Dressed in Heritage.</h1>
+      <p class="sg-hero__sub" data-sg-hero-part>Tailored identity, told in silk. Bundis, pagris and sherwanis cut for the global stage.</p>
+      <a class="sg-btn sg-btn--ivory" href="#sg-dress" data-sg-hero-part data-sg-scrollto>Enter the dressing room</a>
+    </div>
+    <div class="sg-curtain sg-curtain--l" aria-hidden="true"><span></span></div>
+    <div class="sg-curtain sg-curtain--r" aria-hidden="true"><span></span></div>
+    <div class="sg-hero__pelmet" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3. Quote band -->
+  <section class="sg-quote" aria-label="Philosophy">
+    <p class="sg-quote__text" data-sg-words>&ldquo;Every thread carries a story &mdash; heritage is something you wear forward.&rdquo;</p>
+    <svg class="sg-quote__stitch" viewBox="0 0 240 10" aria-hidden="true" data-sg-reveal="thread"><path pathLength="100" d="M0 5c40-6 80 6 120 0s80-6 120 0"/></svg>
+  </section>
+
+  <!-- 4. Interactive dressing room -->
+  <section class="sg-dress" id="sg-dress" aria-labelledby="sg-dress-title">
+    <div class="sg-dress__head" data-sg-reveal="rise">
+      <p class="sg-eyebrow">The dressing room</p>
+      <h2 class="sg-h2" id="sg-dress-title">Curate your look</h2>
+      <p class="sg-lede">Layer each piece onto the form. Pick a fabric, or drag a swatch onto the mannequin to dye it in place.</p>
+    </div>
+
+    <div class="sg-dress__grid">
+      <div class="sg-stage-wrap" data-sg-reveal="unfurl">
+        <div class="sg-frame">
+          <div class="sg-stage" data-sg-stage aria-label="Mannequin preview" role="img">
+            <!-- form -->
+            <svg class="sg-layer sg-layer--form" viewBox="0 0 400 660" aria-hidden="true">
+              <ellipse cx="200" cy="630" rx="74" ry="12" fill="#C9BBA0"/>
+              <rect x="196" y="440" width="8" height="190" rx="3" fill="#8C7A5B"/>
+              <path d="M118 148c-16 8-24 28-26 62l-6 195c-1 13 17 15 18 2l10-167 8-70zM282 148c16 8 24 28 26 62l6 195c1 13-17 15-18 2l-10-167-8-70z" fill="url(#sg-form)"/>
+              <path d="M184 104l2 28h28l2-28z" fill="#D9CFBC"/>
+              <path d="M200 128c-28 0-50 5-76 16-16 7-22 22-20 44l10 112c4 30 8 62 12 100l4 70h140l4-70c4-38 8-70 12-100l10-112c2-22-4-37-20-44-26-11-48-16-76-16z" fill="url(#sg-form)"/>
+              <path d="M200 132v334" stroke="#BFB197" stroke-width="1" stroke-dasharray="3 4"/>
+              <ellipse cx="200" cy="74" rx="32" ry="40" fill="url(#sg-form)"/>
+              <path d="M130 470h140" stroke="#BFB197" stroke-width="2"/>
+            </svg>
+
+            <!-- kurta -->
+            <svg class="sg-layer sg-layer--kurta" viewBox="0 0 400 660" data-garment="kurta" aria-hidden="true">
+              <defs><clipPath id="sgclip-kurta"><use href="#sg-p-kurta"/></clipPath></defs>
+              <g clip-path="url(#sgclip-kurta)">
+                <rect class="sg-fill" width="400" height="660"/>
+                <rect class="sg-ripple-fill" width="400" height="660"/>
+                <circle class="sg-ripple" cx="200" cy="330" r="520"/>
+                <rect width="400" height="660" fill="url(#sg-pat-jacquard)"/>
+                <rect width="400" height="660" fill="url(#sg-shade)"/>
+                <rect class="sg-sheen" x="-160" y="0" width="120" height="660" fill="url(#sg-sheen)"/>
+              </g>
+              <path class="sg-trim" d="M168 128c12 8 52 8 64 0l2 12c-14 8-54 8-68 0z"/>
+              <path class="sg-stitch" pathLength="100" d="M200 146v156"/>
+              <path class="sg-stitch" pathLength="100" d="M98 596c60 10 144 10 204 0"/>
+              <g class="sg-buttons"><circle cx="200" cy="172" r="3.2" style="--i:0"/><circle cx="200" cy="202" r="3.2" style="--i:1"/><circle cx="200" cy="232" r="3.2" style="--i:2"/><circle cx="200" cy="262" r="3.2" style="--i:3"/></g>
+            </svg>
+
+            <!-- bundi -->
+            <svg class="sg-layer sg-layer--bundi" viewBox="0 0 400 660" data-garment="bundi" aria-hidden="true">
+              <defs><clipPath id="sgclip-bundi"><use href="#sg-p-bundi"/></clipPath></defs>
+              <g clip-path="url(#sgclip-bundi)">
+                <rect class="sg-fill" width="400" height="660"/>
+                <rect class="sg-ripple-fill" width="400" height="660"/>
+                <circle class="sg-ripple" cx="200" cy="300" r="520"/>
+                <rect width="400" height="660" fill="url(#sg-pat-birds)"/>
+                <rect width="400" height="660" fill="url(#sg-shade)"/>
+                <rect class="sg-sheen" x="-160" y="0" width="120" height="660" fill="url(#sg-sheen)"/>
+              </g>
+              <path class="sg-trim" d="M170 130c12 8 48 8 60 0l2 14c-14 8-50 8-64 0z"/>
+              <path class="sg-stitch" pathLength="100" d="M200 148v330"/>
+              <path class="sg-stitch" pathLength="100" d="M140 252l36-5"/>
+              <path class="sg-stitch" pathLength="100" d="M224 247l36 5"/>
+              <path class="sg-pocket" d="M232 222l18-2 6 14-22 2z"/>
+              <g class="sg-buttons"><circle cx="200" cy="180" r="3.6" style="--i:0"/><circle cx="200" cy="228" r="3.6" style="--i:1"/><circle cx="200" cy="276" r="3.6" style="--i:2"/><circle cx="200" cy="324" r="3.6" style="--i:3"/><circle cx="200" cy="372" r="3.6" style="--i:4"/><circle cx="200" cy="420" r="3.6" style="--i:5"/></g>
+            </svg>
+
+            <!-- mala (pearls are generated by JS) -->
+            <svg class="sg-layer sg-layer--mala" viewBox="0 0 400 660" data-garment="mala" aria-hidden="true">
+              <g class="sg-pearls" data-sg-pearls></g>
+            </svg>
+
+            <!-- stole -->
+            <svg class="sg-layer sg-layer--stole" viewBox="0 0 400 660" data-garment="stole" aria-hidden="true">
+              <defs><clipPath id="sgclip-stole"><path d="M126 146c20-8 40 0 54 18l112 256 14 140-34 6-10-120-106-240c-10-20-20-32-38-40zM118 160c-8 40-10 100-6 170h28c-6-60-6-120 0-160z"/></clipPath></defs>
+              <g clip-path="url(#sgclip-stole)">
+                <rect class="sg-fill" width="400" height="660"/>
+                <rect class="sg-ripple-fill" width="400" height="660"/>
+                <circle class="sg-ripple" cx="220" cy="340" r="520"/>
+                <rect width="400" height="660" fill="url(#sg-pat-brocade)"/>
+                <rect width="400" height="660" fill="url(#sg-shade)"/>
+                <rect class="sg-sheen" x="-160" y="0" width="120" height="660" fill="url(#sg-sheen)"/>
+              </g>
+              <g class="sg-fringe"><path d="M274 566v12M280 565v13M286 564v12M292 563v13M298 562v12M304 561v12"/></g>
+              <path class="sg-stitch" pathLength="100" d="M150 160l120 268 10 126"/>
+            </svg>
+
+            <!-- turban / pagri -->
+            <svg class="sg-layer sg-layer--turban" viewBox="0 0 400 660" data-garment="turban" aria-hidden="true">
+              <defs><clipPath id="sgclip-turban"><path d="M156 82c-10-38 14-66 44-66s54 28 44 66c-18-10-70-10-88 0zM240 70c18 20 22 60 16 100h-10c4-36 0-68-14-88z"/></clipPath></defs>
+              <g clip-path="url(#sgclip-turban)">
+                <rect class="sg-fill" width="400" height="660"/>
+                <rect class="sg-ripple-fill" width="400" height="660"/>
+                <circle class="sg-ripple" cx="200" cy="50" r="520"/>
+                <rect width="400" height="660" fill="url(#sg-pat-wrap)"/>
+                <rect width="400" height="660" fill="url(#sg-shade)"/>
+              </g>
+              <g class="sg-wraps">
+                <path pathLength="100" style="--i:0" d="M158 76c22-16 62-24 84-18"/>
+                <path pathLength="100" style="--i:1" d="M242 74c-22-16-60-22-84-16"/>
+                <path pathLength="100" style="--i:2" d="M157 60c20-18 58-26 82-16"/>
+                <path pathLength="100" style="--i:3" d="M240 50c-20-16-54-20-78-10"/>
+                <path pathLength="100" style="--i:4" d="M164 40c18-14 46-18 68-10"/>
+              </g>
+              <g class="sg-brooch">
+                <path d="M201 50c-4-18 4-34 14-42-6 14-8 28-11 42z" fill="#EADBB4"/>
+                <circle cx="200" cy="54" r="6" fill="#C9A962" stroke="#8A6E3A" stroke-width="1"/>
+                <circle cx="200" cy="54" r="2.6" fill="#7A2433"/>
+              </g>
+            </svg>
+          </div>
+          <span class="sg-frame__tag" data-sg-look-tag>The Form</span>
+        </div>
+        <p class="sg-drop-hint" aria-hidden="true">Drop fabric here</p>
+      </div>
+
+      <div class="sg-panel" data-sg-reveal="rise">
+        <ol class="sg-steps" data-sg-steps>
+          <li class="sg-step" data-step="kurta">
+            <div class="sg-step__row">
+              <span class="sg-step__no">01</span>
+              <div class="sg-step__txt"><h3>Kurta</h3><p>Jacquard base layer, mandarin collar</p></div>
+              <button type="button" class="sg-wear" aria-pressed="false" data-sg-wear="kurta">Wear</button>
+            </div>
+            <div class="sg-swatches" role="group" aria-label="Kurta fabric">
+              <button type="button" class="sg-swatch" data-g="kurta" data-c="#F3ECDD" data-n="Ivory" aria-label="Ivory" style="--sw:#F3ECDD"></button>
+              <button type="button" class="sg-swatch" data-g="kurta" data-c="#E6D5B3" data-n="Champagne" aria-label="Champagne" style="--sw:#E6D5B3"></button>
+              <button type="button" class="sg-swatch" data-g="kurta" data-c="#E9CFC4" data-n="Blush" aria-label="Blush" style="--sw:#E9CFC4"></button>
+              <button type="button" class="sg-swatch" data-g="kurta" data-c="#C9CDB4" data-n="Sage" aria-label="Sage" style="--sw:#C9CDB4"></button>
+            </div>
+          </li>
+          <li class="sg-step" data-step="bundi">
+            <div class="sg-step__row">
+              <span class="sg-step__no">02</span>
+              <div class="sg-step__txt"><h3>Bundi</h3><p>Silk waistcoat, embroidered birds</p></div>
+              <button type="button" class="sg-wear" aria-pressed="false" data-sg-wear="bundi">Wear</button>
+            </div>
+            <div class="sg-swatches" role="group" aria-label="Bundi fabric">
+              <button type="button" class="sg-swatch" data-g="bundi" data-c="#1F5E5B" data-n="Teal" aria-label="Teal" style="--sw:#1F5E5B"></button>
+              <button type="button" class="sg-swatch" data-g="bundi" data-c="#4E8A3A" data-n="Parrot" aria-label="Parrot green" style="--sw:#4E8A3A"></button>
+              <button type="button" class="sg-swatch" data-g="bundi" data-c="#A9BE8B" data-n="Pistachio" aria-label="Pistachio" style="--sw:#A9BE8B"></button>
+              <button type="button" class="sg-swatch" data-g="bundi" data-c="#6B1F2E" data-n="Wine" aria-label="Wine" style="--sw:#6B1F2E"></button>
+              <button type="button" class="sg-swatch" data-g="bundi" data-c="#22293B" data-n="Midnight" aria-label="Midnight" style="--sw:#22293B"></button>
+            </div>
+          </li>
+          <li class="sg-step" data-step="mala">
+            <div class="sg-step__row">
+              <span class="sg-step__no">03</span>
+              <div class="sg-step__txt"><h3>Mala</h3><p>Three strands, strung by hand</p></div>
+              <button type="button" class="sg-wear" aria-pressed="false" data-sg-wear="mala">Wear</button>
+            </div>
+            <div class="sg-swatches" role="group" aria-label="Mala beads">
+              <button type="button" class="sg-swatch sg-swatch--bead" data-g="mala" data-c="#F2EBDD" data-n="Pearl" aria-label="Pearl" style="--sw:#F2EBDD"></button>
+              <button type="button" class="sg-swatch sg-swatch--bead" data-g="mala" data-c="#C9A962" data-n="Gold" aria-label="Gold" style="--sw:#C9A962"></button>
+              <button type="button" class="sg-swatch sg-swatch--bead" data-g="mala" data-c="#2F6B4F" data-n="Emerald" aria-label="Emerald" style="--sw:#2F6B4F"></button>
+            </div>
+          </li>
+          <li class="sg-step" data-step="stole">
+            <div class="sg-step__row">
+              <span class="sg-step__no">04</span>
+              <div class="sg-step__txt"><h3>Stole</h3><p>Brocade drape over the left shoulder</p></div>
+              <button type="button" class="sg-wear" aria-pressed="false" data-sg-wear="stole">Wear</button>
+            </div>
+            <div class="sg-swatches" role="group" aria-label="Stole fabric">
+              <button type="button" class="sg-swatch" data-g="stole" data-c="#C9A962" data-n="Gold" aria-label="Gold" style="--sw:#C9A962"></button>
+              <button type="button" class="sg-swatch" data-g="stole" data-c="#EFE6D2" data-n="Ivory" aria-label="Ivory" style="--sw:#EFE6D2"></button>
+              <button type="button" class="sg-swatch" data-g="stole" data-c="#7A2433" data-n="Maroon" aria-label="Maroon" style="--sw:#7A2433"></button>
+              <button type="button" class="sg-swatch" data-g="stole" data-c="#2F6F6A" data-n="Teal" aria-label="Teal" style="--sw:#2F6F6A"></button>
+            </div>
+          </li>
+          <li class="sg-step" data-step="turban">
+            <div class="sg-step__row">
+              <span class="sg-step__no">05</span>
+              <div class="sg-step__txt"><h3>Pagri</h3><p>Hand-tied turban with sarpech</p></div>
+              <button type="button" class="sg-wear" aria-pressed="false" data-sg-wear="turban">Wear</button>
+            </div>
+            <div class="sg-swatches" role="group" aria-label="Pagri fabric">
+              <button type="button" class="sg-swatch" data-g="turban" data-c="#D98A2B" data-n="Saffron" aria-label="Saffron" style="--sw:#D98A2B"></button>
+              <button type="button" class="sg-swatch" data-g="turban" data-c="#6B1F2E" data-n="Wine" aria-label="Wine" style="--sw:#6B1F2E"></button>
+              <button type="button" class="sg-swatch" data-g="turban" data-c="#EFE6D2" data-n="Ivory" aria-label="Ivory" style="--sw:#EFE6D2"></button>
+              <button type="button" class="sg-swatch" data-g="turban" data-c="#2B3A67" data-n="Royal" aria-label="Royal blue" style="--sw:#2B3A67"></button>
+              <button type="button" class="sg-swatch" data-g="turban" data-c="#C76B7A" data-n="Rose" aria-label="Rose" style="--sw:#C76B7A"></button>
+            </div>
+          </li>
+        </ol>
+
+        <div class="sg-look">
+          <p class="sg-look__label">Your look</p>
+          <p class="sg-look__name" data-sg-look aria-live="polite">An undressed form, waiting.</p>
+        </div>
+        <div class="sg-actions">
+          <button type="button" class="sg-btn" data-sg-dressall>Dress me</button>
+          <button type="button" class="sg-btn sg-btn--ghost" data-sg-undress>Start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- The costume Runway and Hand Rail sections are inserted here by serve.mjs (built by tools/build_singarajah.mjs) -->
+<!--SG:SECTIONS-->
+
+<div class="sg-root" data-sg-root-more>
+  <!-- 5. Collections: framed cards with hanging garments -->
+  <section class="sg-collections" aria-labelledby="sg-col-title">
+    <div class="sg-dress__head" data-sg-reveal="rise">
+      <p class="sg-eyebrow">Heritage motifs, contemporary luxury</p>
+      <h2 class="sg-h2" id="sg-col-title">Three wardrobes</h2>
+    </div>
+    <div class="sg-cards">
+      <article class="sg-card" data-sg-reveal="unfurl" style="--d:0ms">
+        <div class="sg-card__art" style="--bg:#E8DFCC;--g:#EFE3C6">
+          <svg class="sg-hanger" viewBox="0 0 400 660" aria-hidden="true">
+            <path class="sg-hanger__hook" d="M200 70c0-14 14-14 14-26s-10-16-16-12"/>
+            <path class="sg-hanger__bar" d="M200 70 110 128h180z"/>
+            <use href="#sg-p-sherwani" class="sg-hanger__garment"/>
+            <rect class="sg-hanger__pattern" width="400" height="660" fill="url(#sg-pat-jacquard)" clip-path="url(#sgclip-card-sherwani)"/>
+            <defs><clipPath id="sgclip-card-sherwani"><use href="#sg-p-sherwani"/></clipPath></defs>
+          </svg>
+          <span class="sg-card__tag">Heritage</span>
+        </div>
+        <h3 class="sg-card__title">Sherwani &amp; Bundi</h3>
+        <p class="sg-card__text">Rooted in authenticity. Ivory jacquard, pearl strands and hand-tied pagris for the ceremony.</p>
+      </article>
+      <article class="sg-card" data-sg-reveal="unfurl" style="--d:120ms">
+        <div class="sg-card__art" style="--bg:#C98B5A;--g:#5B3A26">
+          <svg class="sg-hanger" viewBox="0 0 400 660" aria-hidden="true">
+            <path class="sg-hanger__hook" d="M200 70c0-14 14-14 14-26s-10-16-16-12"/>
+            <path class="sg-hanger__bar" d="M200 70 110 128h180z"/>
+            <use href="#sg-p-blazer" class="sg-hanger__garment"/>
+            <path d="M200 250v220" stroke="#3B2618" stroke-width="2"/>
+            <circle cx="200" cy="300" r="4" fill="#C9A962"/><circle cx="200" cy="340" r="4" fill="#C9A962"/>
+          </svg>
+          <span class="sg-card__tag">Sartorial West</span>
+        </div>
+        <h3 class="sg-card__title">The Classics</h3>
+        <p class="sg-card__text">For the stylish, the suave, the original. Double-breasted tailoring in tobacco and stone.</p>
+      </article>
+      <article class="sg-card" data-sg-reveal="unfurl" style="--d:240ms">
+        <div class="sg-card__art" style="--bg:#2C3328;--g:#6B1F2E">
+          <svg class="sg-hanger" viewBox="0 0 400 660" aria-hidden="true">
+            <path class="sg-hanger__hook" d="M200 70c0-14 14-14 14-26s-10-16-16-12"/>
+            <path class="sg-hanger__bar" d="M200 70 110 128h180z"/>
+            <use href="#sg-p-kurta" class="sg-hanger__under"/>
+            <use href="#sg-p-bundi" class="sg-hanger__garment"/>
+            <rect width="400" height="660" fill="url(#sg-pat-birds)" clip-path="url(#sgclip-card-bundi)"/>
+            <defs><clipPath id="sgclip-card-bundi"><use href="#sg-p-bundi"/></clipPath></defs>
+          </svg>
+          <span class="sg-card__tag">Evening</span>
+        </div>
+        <h3 class="sg-card__title">Evening Couture</h3>
+        <p class="sg-card__text">Heritage embroidery meets modern silhouette, cut to command a room from palace corridor to gala carpet.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. Fabric room: bolts unroll on scroll; click one to dye the bundi -->
+  <section class="sg-fabrics" aria-labelledby="sg-fab-title">
+    <div class="sg-dress__head" data-sg-reveal="rise">
+      <p class="sg-eyebrow">The fabric room</p>
+      <h2 class="sg-h2" id="sg-fab-title">Silks, unrolled</h2>
+      <p class="sg-lede">Choose a bolt to cut your bundi from it.</p>
+    </div>
+    <ul class="sg-bolts">
+      <li><button type="button" class="sg-bolt" data-sg-bolt data-c="#1F5E5B" data-n="Teal" style="--c:#1F5E5B;--d:0ms"><span class="sg-bolt__roll"></span><span class="sg-bolt__cloth"></span><span class="sg-bolt__name">Teal Silken Bird</span></button></li>
+      <li><button type="button" class="sg-bolt" data-sg-bolt data-c="#4E8A3A" data-n="Parrot" style="--c:#4E8A3A;--d:90ms"><span class="sg-bolt__roll"></span><span class="sg-bolt__cloth"></span><span class="sg-bolt__name">Parrot Green Silk</span></button></li>
+      <li><button type="button" class="sg-bolt" data-sg-bolt data-c="#A9BE8B" data-n="Pistachio" style="--c:#A9BE8B;--d:180ms"><span class="sg-bolt__roll"></span><span class="sg-bolt__cloth"></span><span class="sg-bolt__name">Pistachio Jacquard</span></button></li>
+      <li><button type="button" class="sg-bolt" data-sg-bolt data-c="#6B1F2E" data-n="Wine" style="--c:#6B1F2E;--d:270ms"><span class="sg-bolt__roll"></span><span class="sg-bolt__cloth"></span><span class="sg-bolt__name">Wine Forest Raga</span></button></li>
+      <li><button type="button" class="sg-bolt" data-sg-bolt data-c="#22293B" data-n="Midnight" style="--c:#22293B;--d:360ms"><span class="sg-bolt__roll"></span><span class="sg-bolt__cloth"></span><span class="sg-bolt__name">Midnight Brocade</span></button></li>
+    </ul>
+  </section>
+
+  <footer class="sg-note">
+    <p>A design study inspired by the visual language of Singarajah London. All illustrations are original.</p>
+  </footer>
+</div>
