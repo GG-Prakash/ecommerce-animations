@@ -67,7 +67,11 @@ function rewriteUrls(text) {
 // ---------- HTML post-processing ----------
 const DROP_SRC = /(shopifycloud|perf-kit|portable-wallets|shop-js|checkouts\/internal|web-pixels|trekkie|monorail|web-components\/account\.js|importmap-polyfill|load_feature|remote_product_tracking|origin_trials)/;
 const DROP_INLINE = /(data-source-attribution="shopify\.|id="captcha-bootstrap"|id="__st"|class="analytics"|wpmLoader|webPixelsManager|__TREKKIE|ShopifyAnalytics|SignInWithShop|shop-js|ShopifyPaypalV4|webmcp|portableWallets)/;
-const INJECT = '<script src="/_mock/cart-data.js"></script>\n<script src="/_mock/shim.js"></script>\n';
+// Vercel Speed Insights: the /_vercel/speed-insights/ route only exists on Vercel, so the script is added only there.
+const SPEED_INSIGHTS = process.env.VERCEL
+  ? '<script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>\n<script defer src="/_vercel/speed-insights/script.js"></script>\n'
+  : '';
+const INJECT = '<script src="/_mock/cart-data.js"></script>\n<script src="/_mock/shim.js"></script>\n' + SPEED_INSIGHTS;
 
 // Site customisations: renamed nav labels plus _mock/custom.css (logo, hint, CTAs, runway controls).
 const NAV_RENAME = { 'Nike Orbit': 'Orbit', 'Hand Rail Pro': 'Hand Rail' };
@@ -253,7 +257,10 @@ function serveStatic(res, rel, req) {
   return true;
 }
 
-const server = http.createServer((req, res) => {
+export { rewriteUrls };
+
+/** Request handler: used by the local server below and by the Vercel function in api/index.mjs. */
+export function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const { pathname, searchParams } = url;
   try {
@@ -316,11 +323,14 @@ const server = http.createServer((req, res) => {
     console.error(req.method, req.url, err);
     send(res, 500, 'text/plain', String(err && err.stack));
   }
-});
+}
 
 function resolveRecordedExact(pathname, params) {
   const r = recorded(normKey(pathname, params));
   return r ? r.body : null;
 }
 
-server.listen(PORT, () => console.log(`Ecommerse Animations clone running at http://localhost:${PORT}`));
+// start a server only when run directly (node serve.mjs), not when imported by Vercel or the build script
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  http.createServer(handler).listen(PORT, () => console.log(`Ecommerse Animations clone running at http://localhost:${PORT}`));
+}
